@@ -1,0 +1,2152 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #B8A8D9;
+    --secondary-color: #6B5B8A;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --dark-bg: #6B5B8A;
+    --light-bg: #F4EEFF;
+    --light-purple: #DCD6F7;
+    --text-dark: #6B5B8A;
+    --text-light: #6b7280;
+    --border-color: #DCD6F7;
+    --card-shadow: 0 4px 6px -1px rgba(107, 91, 138, 0.1), 0 2px 4px -1px rgba(107, 91, 138, 0.06);
+    
+    /* Light mode (default) */
+    --bg-primary: #F4EEFF;
+    --bg-secondary: #DCD6F7;
+    --bg-card: #FFFFFF;
+    --text-primary: #6B5B8A;
+    --text-secondary: #6b7280;
+    --border-primary: #DCD6F7;
+    --shadow: 0 4px 6px -1px rgba(107, 91, 138, 0.1), 0 2px 4px -1px rgba(107, 91, 138, 0.06);
+}
+
+[data-theme="dark"] {
+    /* Dark mode */
+    --bg-primary: #1a1625;
+    --bg-secondary: #2d2838;
+    --bg-card: #252030;
+    --text-primary: #E5E1F0;
+    --text-secondary: #B8A8D9;
+    --border-primary: #3d3547;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Landing Page Styles */
+.landing-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #B8A8D9 0%, #6B5B8A 100%) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.landing-container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 3rem;
+}
+
+.header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header p {
+    font-size: 1.25rem;
+    opacity: 0.95;
+}
+
+.login-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    border: 1px solid var(--border-primary);
+    color: var(--text-primary);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px -5px rgba(107, 91, 138, 0.25);
+    border-color: #B8A8D9;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.portal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.back-to-roles-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.back-to-roles-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(107, 91, 138, 0.25);
+}
+
+.portal-title {
+    flex: 1;
+    text-align: center;
+}
+
+.portal-title h2 {
+    color: var(--secondary-color);
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.portal-title p {
+    color: var(--text-light);
+}
+
+.card-header h2 {
+    color: var(--secondary-color);
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-header p {
+    color: var(--text-light);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    background-color: white !important;
+    color: var(--text-dark);
+}
+
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 2.5rem 0.75rem 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    background-color: white !important;
+    color: var(--text-dark);
+    -webkit-appearance: menulist;
+    -moz-appearance: menulist;
+    appearance: menulist;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B5B8A' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 12px;
+    position: relative;
+    z-index: 1;
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(184, 168, 217, 0.2);
+}
+
+/* Password Input Wrapper */
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper input {
+    padding-right: 3rem;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5f6368;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    z-index: 10;
+    /* Touch optimizations */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 50%;
+    outline: none;
+}
+
+.password-toggle-btn:hover {
+    background-color: rgba(60, 64, 67, 0.08);
+}
+
+.password-toggle-btn:not(.active):hover {
+    color: #9aa0a6; /* Keep grey when password is hidden */
+}
+
+.password-toggle-btn.active:hover {
+    color: #202124; /* Normal color when password is visible */
+}
+
+.password-toggle-btn:focus {
+    background-color: rgba(60, 64, 67, 0.08);
+}
+
+.password-toggle-btn:active {
+    transform: translateY(-50%) scale(0.95);
+    background-color: rgba(60, 64, 67, 0.12);
+}
+
+.password-toggle-btn .eye-icon {
+    display: block;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+}
+
+.password-toggle-btn .eye-icon-path {
+    fill: currentColor;
+    transition: opacity 0.2s ease, fill 0.2s ease;
+}
+
+.password-toggle-btn .eye-icon-show,
+.password-toggle-btn .eye-icon-hide {
+    transition: opacity 0.2s ease, fill 0.2s ease;
+    opacity: 1;
+}
+
+/* Base transition for strike-through pseudo-element */
+.password-toggle-btn::after {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Default state: password is hidden - show grey hide icon (slashed eye) with strike-through */
+.password-toggle-btn:not(.active) .eye-icon-show {
+    display: none !important;
+    opacity: 0;
+}
+
+.password-toggle-btn:not(.active) .eye-icon-hide {
+    display: block !important;
+    fill: #9aa0a6 !important; /* Grey color when password is hidden */
+    opacity: 1;
+}
+
+/* Add diagonal strike-through for hidden password state using pseudo-element on button */
+.password-toggle-btn:not(.active)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 2px;
+    background-color: #9aa0a6;
+    transform: translate(-50%, -50%) rotate(45deg);
+    transform-origin: center;
+    pointer-events: none;
+    z-index: 11;
+    opacity: 1;
+}
+
+/* Active state: password is visible - show normal show icon (open eye) */
+.password-toggle-btn.active .eye-icon-show {
+    display: block !important;
+    fill: currentColor !important; /* Normal color when password is visible */
+    opacity: 1;
+}
+
+.password-toggle-btn.active .eye-icon-hide {
+    display: none !important;
+    opacity: 0;
+}
+
+.password-toggle-btn.active::after {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0);
+    pointer-events: none;
+}
+
+/* Mobile optimizations for password toggle */
+@media (max-width: 768px) {
+    .password-toggle-btn {
+        right: 0.5rem;
+        padding: 0.5rem;
+        font-size: 1.125rem;
+    }
+    
+    .password-input-wrapper input {
+        padding-right: 2.75rem;
+    }
+}
+
+.btn {
+    width: 100%;
+    padding: 0.875rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #6B5B8A;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(107, 91, 138, 0.3);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #059669;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+}
+
+.toggle-form {
+    text-align: center;
+    margin-top: 1rem;
+    color: var(--text-light);
+}
+
+.toggle-form a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.toggle-form a:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.alert-danger {
+    background-color: #fee2e2;
+    color: var(--danger-color);
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    background-color: #d1fae5;
+    color: var(--success-color);
+    border: 1px solid #a7f3d0;
+}
+
+/* Dashboard Styles */
+.dashboard {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    transition: background-color 0.3s ease;
+}
+
+.navbar {
+    background: var(--bg-card);
+    box-shadow: var(--shadow);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-primary);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    align-items: center;
+    border-bottom: 2px solid #B8A8D9;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar-user span {
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.btn-logout {
+    padding: 0.5rem 1rem;
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-logout:hover {
+    background-color: #dc2626;
+}
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.dashboard-header {
+    margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary-color);
+    border: 1px solid var(--border-primary);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-card h3 {
+    color: var(--text-light);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.stat-card.success {
+    border-left-color: var(--success-color);
+}
+
+.stat-card.warning {
+    border-left-color: var(--warning-color);
+}
+
+.stat-card.danger {
+    border-left-color: var(--danger-color);
+}
+
+.section-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-primary);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.section-card h2 {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #B8A8D9;
+    padding-bottom: 0.5rem;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.table th,
+.table td {
+    padding: 1rem;
+    text-align: left;
+    color: var(--text-primary);
+    border-color: var(--border-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table th {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(222, 252, 249, 0.3);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.badge-success {
+    background-color: #d1fae5;
+    color: var(--success-color);
+}
+
+.badge-danger {
+    background-color: #fee2e2;
+    color: var(--danger-color);
+}
+
+.badge-warning {
+    background-color: #fef3c7;
+    color: var(--warning-color);
+}
+
+.badge-primary {
+    background-color: rgba(222, 252, 249, 0.4);
+    color: var(--secondary-color);
+}
+
+/* QR Code Display */
+.qr-container {
+    text-align: center;
+    padding: 2rem;
+}
+
+.qr-code-display {
+    max-width: 400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(184, 168, 217, 0.3);
+}
+
+.qr-code-display img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 1rem 0;
+}
+
+.qr-info {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: rgba(222, 252, 249, 0.4);
+    border-radius: 8px;
+}
+
+.qr-timer {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin: 1rem 0;
+}
+
+.qr-expired {
+    color: var(--danger-color);
+}
+
+/* Scanner Interface */
+.scanner-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    text-align: center;
+}
+
+.scan-btn {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.25rem;
+    margin-top: 1rem;
+}
+
+/* QR Camera Scanner */
+#qr-reader {
+    border: 3px solid var(--primary-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(107, 91, 138, 0.2);
+}
+
+#qr-reader video {
+    border-radius: 8px;
+    width: 100% !important;
+    height: auto !important;
+}
+
+#qr-reader__scan_region {
+    border: 2px dashed var(--primary-color) !important;
+}
+
+#cameraSection {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { 
+        opacity: 0; 
+        transform: translateY(-10px);
+        max-height: 0;
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0);
+        max-height: 500px;
+    }
+}
+
+/* Session Creation Step-by-Step */
+.info-grid .form-group label {
+    font-weight: 600;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+}
+
+.info-grid .form-group select:disabled,
+.info-grid .form-group input:disabled {
+    background-color: rgba(222, 252, 249, 0.4);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.info-grid .form-group select:not(:disabled):focus,
+.info-grid .form-group input:not(:disabled):focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(184, 168, 217, 0.2);
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: rgba(222, 252, 249, 0.4);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--success-color);
+    transition: width 0.3s ease;
+}
+
+/* Loading Spinner */
+.spinner {
+    border: 4px solid #DCD6F7;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Ensure registration form and its elements are visible when shown */
+#studentRegisterForm:not(.hidden) {
+    display: block !important;
+}
+
+#studentRegisterForm:not(.hidden) .form-group,
+#studentRegisterForm:not(.hidden) .form-group select,
+#studentRegisterForm:not(.hidden) .form-group input {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE DESIGN
+   ============================================ */
+
+/* Touch-friendly improvements for all touch devices */
+@media (hover: none) and (pointer: coarse) {
+    /* Increase touch target sizes for better mobile UX */
+    .btn,
+    button,
+    a,
+    .back-to-roles-btn,
+    .btn-logout {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .form-group input,
+    .form-group select {
+        font-size: 16px; /* Prevents iOS auto-zoom */
+        min-height: 48px;
+    }
+    
+    /* Improve tap feedback */
+    .btn:active,
+    button:active {
+        transform: scale(0.98);
+        opacity: 0.9;
+    }
+}
+
+/* Extra Small Devices (phones, up to 480px) */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+        -webkit-text-size-adjust: 100%;
+    }
+    
+    /* Landing Page Mobile */
+    .landing-page {
+        padding: 10px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+        padding: 0 10px;
+    }
+    
+    .header p {
+        font-size: 0.95rem;
+        padding: 0 10px;
+    }
+    
+    /* Cards Mobile */
+    .card {
+        padding: 1.25rem;
+        border-radius: 8px;
+    }
+    
+    /* Role Selection Mobile */
+    .role-selection {
+        padding: 0.5rem;
+    }
+    
+    .role-selection-container {
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+    
+    .role-selection-container h2 {
+        font-size: 1.5rem;
+    }
+    
+    .role-selection-container p {
+        font-size: 0.95rem;
+    }
+    
+    .role-buttons {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .role-icon {
+        font-size: 2.5rem;
+    }
+    
+    .role-btn {
+        padding: 1.5rem 1rem;
+    }
+    
+    .role-btn h3 {
+        font-size: 1.125rem;
+    }
+    
+    .role-btn p {
+        font-size: 0.8125rem;
+    }
+    
+    /* Portal Headers Mobile */
+    .portal-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .back-to-roles-btn {
+        align-self: flex-start;
+        margin-bottom: 0.75rem;
+        padding: 0.5rem 0.875rem;
+        font-size: 0.875rem;
+    }
+    
+    .portal-title {
+        text-align: left;
+    }
+    
+    .portal-title h2 {
+        font-size: 1.375rem;
+    }
+    
+    .portal-title p {
+        font-size: 0.875rem;
+    }
+    
+    /* Dashboard Mobile */
+    .dashboard-container {
+        padding: 0.75rem;
+    }
+    
+    .dashboard-header h1 {
+        font-size: 1.25rem;
+        line-height: 1.3;
+    }
+    
+    .dashboard-header p {
+        font-size: 0.8125rem;
+    }
+    
+    /* Navbar Mobile */
+    .navbar {
+        padding: 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .navbar-brand {
+        font-size: 0.9375rem;
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .navbar-user {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    
+    .navbar-user span {
+        display: none; /* Hide username on tiny screens */
+    }
+    
+    .btn-logout {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8125rem;
+        min-height: 36px;
+    }
+    
+    /* Stats Cards Mobile */
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .stat-card h3 {
+        font-size: 0.75rem;
+    }
+    
+    .stat-card .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    /* Section Cards Mobile */
+    .section-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .section-card h2 {
+        font-size: 1.125rem;
+        margin-bottom: 1rem;
+        word-break: break-word;
+    }
+    
+    .section-card h3 {
+        font-size: 1rem;
+    }
+    
+    /* Forms Mobile */
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    .form-group label {
+        font-size: 0.875rem;
+        margin-bottom: 0.375rem;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 0.75rem;
+        font-size: 16px; /* Prevents zoom */
+        min-height: 48px;
+    }
+    
+    .btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.9375rem;
+        min-height: 44px;
+    }
+    
+    /* Table improvements for very small screens */
+    .table-responsive {
+        margin: 0 -0.75rem;
+        padding: 0 0.75rem;
+    }
+    
+    .table {
+        min-width: 900px; /* Wider for sessions table */
+        font-size: 0.75rem;
+    }
+    
+    .table th,
+    .table td {
+        padding: 0.5rem 0.375rem;
+        font-size: 0.75rem;
+    }
+    
+    .table th {
+        font-size: 0.6875rem;
+    }
+    
+    .table .btn {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.75rem;
+        min-height: 32px;
+    }
+    
+    /* Badge mobile */
+    .badge {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.6875rem;
+    }
+    
+    /* Action buttons container - stack vertically on mobile */
+    .table td:last-child {
+        white-space: normal;
+        min-width: 120px;
+    }
+    
+    .table td:last-child > div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .table td:last-child .btn {
+        width: 100%;
+        margin: 0;
+    }
+    
+    /* Manage Session column */
+    .table td:nth-last-child(2) {
+        min-width: 100px;
+    }
+    
+    /* QR Code Mobile */
+    .qr-container {
+        padding: 0.5rem;
+    }
+    
+    .qr-code-display {
+        padding: 1rem;
+    }
+    
+    .qr-code-display img {
+        max-width: 200px;
+    }
+    
+    .qr-timer {
+        font-size: 1.125rem;
+    }
+    
+    /* Scanner Mobile */
+    .scanner-container {
+        margin: 0.5rem auto;
+        padding: 0;
+    }
+    
+    .scan-btn {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+    
+    #qr-reader {
+        max-width: 100%;
+        border-width: 2px;
+    }
+    
+    /* Modal mobile optimization */
+    .modal-overlay {
+        padding: 0;
+        align-items: stretch;
+        /* Prevent body scroll when modal is open */
+        position: fixed;
+        /* Allow scrolling in all directions */
+        touch-action: pan-y pan-x;
+        pointer-events: auto;
+        /* Smooth scrolling */
+        -webkit-overflow-scrolling: touch;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    
+    body.modal-open {
+        overflow: hidden;
+        position: fixed;
+        width: 100%;
+        /* Prevent touch scrolling on body when modal is open */
+        touch-action: none;
+    }
+    
+    .modal-content {
+        margin: 0;
+        padding: 0.75rem;
+        border-radius: 0;
+        max-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100%;
+        /* Prevent zoom on input focus */
+        font-size: 16px;
+        /* Ensure proper scaling */
+        transform: scale(1);
+        -webkit-transform: scale(1);
+        /* Allow scrolling in all directions */
+        touch-action: pan-y pan-x;
+        pointer-events: auto;
+        /* Smooth scrolling */
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+    
+    .modal-content h2 {
+        font-size: 1.125rem;
+        padding-right: 2.5rem;
+        margin-bottom: 1rem;
+        line-height: 1.3;
+    }
+    
+    .modal-content h3 {
+        font-size: 0.9375rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.3;
+    }
+    
+    /* Modal sections */
+    .modal-content > div[style*="display: grid"] {
+        gap: 1rem !important;
+    }
+    
+    /* Session Information section */
+    .modal-content > div > div[style*="background: #f3f4f6"] {
+        padding: 1rem !important;
+    }
+    
+    .modal-content > div > div[style*="background: #f3f4f6"] > div[style*="display: grid"] {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+    }
+    
+    /* Statistics Cards */
+    .modal-content > div > div[style*="display: grid"][style*="grid-template-columns: repeat(auto-fit"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.75rem !important;
+    }
+    
+    .modal-content > div > div[style*="background: #dbeafe"],
+    .modal-content > div > div[style*="background: #fee2e2"],
+    .modal-content > div > div[style*="background: #f3f4f6"],
+    .modal-content > div > div[style*="background: #d1fae5"],
+    .modal-content > div > div[style*="background: #fef3c7"] {
+        padding: 1rem !important;
+        /* Ensure text is visible */
+        min-height: 100px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+    }
+    
+    .modal-content > div > div[style*="font-size: 2rem"],
+    .modal-content > div > div[style*="font-size: 1.5rem"] {
+        font-size: 1.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    /* Ensure stat card labels are visible */
+    .modal-content > div > div[style*="background: #dbeafe"] > div:last-child,
+    .modal-content > div > div[style*="background: #fee2e2"] > div:last-child,
+    .modal-content > div > div[style*="background: #f3f4f6"] > div:last-child,
+    .modal-content > div > div[style*="background: #d1fae5"] > div:last-child,
+    .modal-content > div > div[style*="background: #fef3c7"] > div:last-child {
+        font-size: 0.875rem !important;
+        line-height: 1.3 !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        display: block !important;
+        width: 100% !important;
+    }
+    
+    /* Progress bar */
+    .modal-content > div > div[style*="height: 30px"] {
+        height: 24px !important;
+    }
+    
+    /* Attendance Report */
+    .modal-content > div > div > h3 {
+        font-size: 0.9375rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+    
+    .modal-content > div > div > div[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+        gap: 0.5rem !important;
+    }
+    
+    .modal-content > div > div > div[style*="background: #dbeafe"],
+    .modal-content > div > div > div[style*="background: #fee2e2"] {
+        padding: 0.75rem !important;
+    }
+    
+    /* Attendance table */
+    .modal-content table {
+        font-size: 0.75rem !important;
+        width: 100%;
+        /* Ensure table is touchable */
+        touch-action: manipulation;
+    }
+    
+    .modal-content table th,
+    .modal-content table td {
+        padding: 0.5rem 0.375rem !important;
+        font-size: 0.75rem !important;
+        /* Ensure cells are touchable */
+        touch-action: manipulation;
+        pointer-events: auto;
+    }
+    
+    .modal-content table th {
+        font-size: 0.6875rem !important;
+        white-space: nowrap !important;
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 5;
+    }
+    
+    .modal-content table td {
+        word-break: break-word;
+    }
+    
+    /* Marked At column visibility */
+    .modal-content table th:last-child,
+    .modal-content table td:last-child {
+        min-width: 140px !important;
+        white-space: nowrap !important;
+        font-size: 0.7rem !important;
+    }
+    
+    /* Ensure all interactive elements in modal are touchable */
+    .modal-content button,
+    .modal-content .btn {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(184, 168, 217, 0.2);
+        pointer-events: auto;
+        min-height: 44px;
+        min-width: 44px;
+        /* Prevent text selection on touch */
+        -webkit-user-select: none;
+        user-select: none;
+    }
+    
+    .modal-content button:active,
+    .modal-content .btn:active {
+        transform: scale(0.98);
+        opacity: 0.9;
+    }
+    
+    /* Ensure table-responsive in modal allows horizontal scroll */
+    .modal-content .table-responsive {
+        touch-action: pan-y pan-x !important;
+        -webkit-overflow-scrolling: touch !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        width: 100% !important;
+        display: block !important;
+        position: relative !important;
+        /* Add scroll indicator */
+        scrollbar-width: thin;
+        scrollbar-color: #888 #f1f1f1;
+    }
+    
+    .modal-content .table-responsive::-webkit-scrollbar {
+        height: 8px;
+        width: 8px;
+    }
+    
+    .modal-content .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+    
+    .modal-content .table-responsive::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+    }
+    
+    .modal-content .table-responsive::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+    
+    /* Ensure table in modal is scrollable */
+    .modal-content .table-responsive .table {
+        width: 100% !important;
+        min-width: 700px !important;
+        table-layout: auto !important;
+    }
+    
+    /* Ensure all columns are visible */
+    .modal-content .table-responsive .table th,
+    .modal-content .table-responsive .table td {
+        white-space: nowrap !important;
+    }
+    
+    /* Marked At column specific styling */
+    .modal-content .table-responsive .table th:last-child,
+    .modal-content .table-responsive .table td:last-child {
+        min-width: 140px !important;
+        white-space: nowrap !important;
+        font-size: 0.7rem !important;
+    }
+    
+    /* Make sure modal content itself is scrollable */
+    .modal-content {
+        touch-action: pan-y pan-x;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+    
+    /* Ensure table-responsive in modal allows horizontal scroll */
+    .modal-content .table-responsive {
+        touch-action: pan-x pan-y !important;
+        -webkit-overflow-scrolling: touch !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        width: 100% !important;
+        display: block !important;
+        position: relative !important;
+        /* Force horizontal scrolling */
+        -ms-overflow-style: -ms-autohiding-scrollbar;
+        scrollbar-width: thin;
+        scrollbar-color: #888 #f1f1f1;
+        /* Prevent vertical scroll on this element */
+        max-height: none !important;
+    }
+    
+    .modal-content .table-responsive::-webkit-scrollbar {
+        height: 10px;
+        width: 10px;
+    }
+    
+    .modal-content .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 5px;
+        margin: 5px;
+    }
+    
+    .modal-content .table-responsive::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 5px;
+    }
+    
+    .modal-content .table-responsive::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+    
+    /* Horizontal scrollbar only */
+    .modal-content .table-responsive::-webkit-scrollbar:vertical {
+        display: none;
+    }
+    
+    /* Ensure table in modal is scrollable */
+    .modal-content .table-responsive .table {
+        width: 100% !important;
+        min-width: 700px !important;
+        table-layout: auto !important;
+    }
+    
+    /* Ensure all columns are visible */
+    .modal-content .table-responsive .table th,
+    .modal-content .table-responsive .table td {
+        white-space: nowrap !important;
+    }
+    
+    /* Marked At column specific styling - ensure it's always visible */
+    .modal-content .table-responsive .table th:last-child,
+    .modal-content .table-responsive .table td:last-child {
+        min-width: 140px !important;
+        max-width: 180px !important;
+        white-space: nowrap !important;
+        font-size: 0.7rem !important;
+        color: #6b7280 !important;
+        text-align: left !important;
+        padding: 0.5rem 0.375rem !important;
+    }
+    
+    /* Ensure table cells don't break in Marked At column */
+    .modal-content .table-responsive .table td:last-child {
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+    
+    /* Make sure modal content wrapper allows scrolling */
+    .modal-content > div {
+        touch-action: pan-y pan-x !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    
+    .modal-content > div > div[style*="max-height: 500px"] {
+        max-height: 300px !important;
+    }
+    
+    /* Quick Stats */
+    .modal-content > div > div[style*="background: #f3f4f6"][style*="grid-template-columns: repeat(auto-fit"] {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+        padding: 0.75rem !important;
+    }
+    
+    .modal-content > div > div[style*="background: #f3f4f6"][style*="grid-template-columns: repeat(auto-fit"] strong {
+        font-size: 0.875rem;
+    }
+    
+    .modal-content > div > div[style*="background: #f3f4f6"][style*="grid-template-columns: repeat(auto-fit"] span {
+        font-size: 0.8125rem;
+    }
+    
+    .modal-close-btn {
+        top: 0.5rem;
+        right: 0.5rem;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1.25rem;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        /* Enhanced touch target */
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0.2);
+        pointer-events: auto;
+    }
+    
+    .modal-close-btn:active {
+        transform: scale(0.9);
+        background: rgba(243, 244, 246, 0.95);
+    }
+    
+    /* Modal grid improvements - force single column */
+    .modal-content div[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Text sizing in modal */
+    .modal-content strong {
+        font-size: 0.875rem;
+    }
+    
+    .modal-content span[style*="color: #6b7280"] {
+        font-size: 0.8125rem !important;
+    }
+    
+    /* Badge in modal */
+    .modal-content .badge {
+        font-size: 0.6875rem;
+        padding: 0.2rem 0.4rem;
+    }
+    
+    /* Info grid mobile */
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .info-item {
+        padding: 0.75rem;
+    }
+    
+    /* Button groups mobile - Recent Sessions header */
+    .section-card > div[style*="display: flex"] {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: stretch;
+    }
+    
+    .section-card > div[style*="display: flex"] > h2 {
+        margin: 0;
+        width: 100%;
+    }
+    
+    .section-card > div[style*="display: flex"] > div[style*="display: flex"] {
+        width: 100%;
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+    
+    .section-card > div[style*="display: flex"] > div[style*="display: flex"] > button {
+        flex: 1;
+        min-width: 0;
+        min-height: 44px;
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    /* WiFi form mobile */
+    .section-card > div[style*="background: #f9fafb"] {
+        padding: 0.75rem;
+    }
+    
+    /* WiFi table actions */
+    .table .btn-sm {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+        min-height: 36px;
+        white-space: nowrap;
+    }
+    
+    /* Ensure action columns have minimum width */
+    .table td:nth-child(6) {
+        min-width: 100px;
+    }
+}
+
+/* Small Devices (phones landscape, 481px to 767px) */
+@media (min-width: 481px) and (max-width: 767px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .role-buttons {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    
+    .dashboard-container {
+        padding: 1.5rem;
+    }
+    
+    .navbar {
+        padding: 1rem 1.5rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+}
+
+/* Table-responsive wrapper - always available */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    -webkit-overflow-scrolling: touch;
+    /* Allow both vertical and horizontal scrolling */
+    touch-action: pan-y pan-x;
+    -webkit-tap-highlight-color: transparent;
+    /* Ensure touch events work */
+    pointer-events: auto;
+    /* Smooth scrolling */
+    scroll-behavior: smooth;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    margin: 1rem auto;
+    max-width: 900px;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    position: relative;
+    border: 1px solid var(--border-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    /* Allow scrolling in all directions */
+    touch-action: pan-y pan-x;
+    pointer-events: auto;
+    /* Prevent text selection issues */
+    -webkit-user-select: text;
+    user-select: text;
+    /* Enable smooth scrolling */
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(100vh - 2rem);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #6b7280;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+    z-index: 10;
+    /* Touch optimizations */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    -webkit-user-select: none;
+    user-select: none;
+    /* Ensure it's clickable */
+    pointer-events: auto;
+}
+
+.modal-close-btn:hover,
+.modal-close-btn:active {
+    background: #DCD6F7;
+    color: #6B5B8A;
+}
+
+.modal-close-btn:active {
+    transform: scale(0.95);
+}
+
+/* Modal content responsive classes */
+.modal-section {
+    margin-bottom: 1.5rem;
+}
+
+.modal-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.modal-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.modal-stat-card {
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.modal-stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.modal-stat-label {
+    font-weight: 500;
+}
+
+.modal-attendance-table-wrapper {
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y pan-x;
+    /* Ensure smooth scrolling on touch devices */
+    scroll-behavior: smooth;
+}
+
+/* Ensure all scrollable areas in modal are touch-friendly */
+.modal-content > div[style*="max-height"] {
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y pan-x !important;
+    scroll-behavior: smooth !important;
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+}
+
+/* Tablets and Mobile (up to 768px) */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .header {
+        margin-bottom: 2rem;
+    }
+    
+    .login-cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+    
+    /* Mobile-optimized tables with horizontal scroll */
+    .table-responsive {
+        margin: 0 -1rem;
+        padding: 0 1rem;
+        border-radius: 0;
+    }
+    
+    .table {
+        font-size: 0.8125rem;
+        min-width: 800px; /* Ensures table doesn't crush - wider for more columns */
+        width: 100%;
+    }
+    
+    .table th,
+    .table td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8125rem;
+        white-space: nowrap;
+    }
+    
+    .table th {
+        font-size: 0.75rem;
+        position: sticky;
+        top: 0;
+        background: var(--light-bg);
+        z-index: 5;
+        box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Badge sizing for mobile */
+    .badge {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+    
+    /* QR Code responsive */
+    .qr-code-display img {
+        max-width: 250px;
+    }
+    
+    /* Progress bar mobile */
+    .progress-bar {
+        height: 6px;
+    }
+    
+    /* Modal mobile optimization */
+    .modal-overlay {
+        padding: 0.5rem;
+        align-items: flex-start;
+    }
+    
+    .modal-content {
+        margin: 0.5rem auto;
+        padding: 1rem;
+        max-width: 100%;
+        border-radius: 8px;
+    }
+    
+    .modal-close-btn {
+        top: 0.5rem;
+        right: 0.5rem;
+        width: 36px;
+        height: 36px;
+        font-size: 1.25rem;
+    }
+    
+    /* Button improvements for mobile */
+    .btn {
+        min-height: 44px;
+        padding: 0.75rem 1rem;
+        font-size: 0.9375rem;
+    }
+    
+    /* Action buttons in tables */
+    .table .btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8125rem;
+        min-height: 36px;
+        white-space: nowrap;
+    }
+    
+    /* Section card improvements */
+    .section-card {
+        padding: 1.25rem;
+    }
+    
+    /* Form improvements */
+    .form-group input,
+    .form-group select {
+        font-size: 16px; /* Prevents iOS zoom */
+        min-height: 48px;
+    }
+}
+
+/* Medium Tablets (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .dashboard-container {
+        padding: 2rem 1.5rem;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .role-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Landscape orientation optimizations */
+@media (max-height: 500px) and (orientation: landscape) {
+    .landing-page {
+        padding: 10px;
+    }
+    
+    .header {
+        margin-bottom: 1rem;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .header p {
+        font-size: 0.875rem;
+    }
+    
+    .role-selection-container {
+        padding: 1.5rem;
+    }
+    
+    .role-buttons {
+        gap: 1rem;
+    }
+    
+    .role-btn {
+        padding: 1rem;
+    }
+    
+    .card {
+        padding: 1.5rem;
+    }
+}
+
+/* High DPI displays (Retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Profile Info Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.info-item {
+    padding: 1rem;
+    background-color: rgba(222, 252, 249, 0.4);
+    border-radius: 8px;
+    border: 1px solid rgba(184, 168, 217, 0.3);
+}
+
+.info-item label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-light);
+    margin-bottom: 0.25rem;
+}
+
+.info-item .value {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* Role Selection Styles */
+.role-selection {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.role-selection-container {
+    background: #F4EEFF;
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    border: 1px solid #DCD6F7;
+}
+
+.role-selection-container h2 {
+    color: var(--secondary-color);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.role-selection-container p {
+    color: var(--text-light);
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+}
+
+.role-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+    justify-items: center;
+}
+
+.role-btn {
+    background: #F4EEFF;
+    border: 3px solid #DCD6F7;
+    border-radius: 12px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 100%;
+}
+
+.role-btn:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(184, 168, 217, 0.3);
+    background: #DCD6F7;
+}
+
+.student-role-btn:hover {
+    border-color: #10b981;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
+}
+
+.teacher-role-btn:hover {
+    border-color: #f59e0b;
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
+}
+
+.role-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.role-btn h3 {
+    color: var(--secondary-color);
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.role-btn p {
+    color: var(--text-light);
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+/* Role-specific portal styling */
+.student-portal {
+    border-left: 4px solid #10b981;
+}
+
+.teacher-portal {
+    border-left: 4px solid #f59e0b;
+}
+
+/* Animation classes */
+.fade-in {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.fade-out {
+    animation: fadeOutDown 0.3s ease-in;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOutDown {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+}
+
+/* Back button styling */
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(107, 91, 138, 0.3);
+}
+
+.back-to-roles {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* Enhanced security indicators */
+.role-locked {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(100%);
+}
+
+/* Responsive design for role selection */
+@media (max-width: 768px) {
+    .role-selection {
+        padding: 1rem;
+        min-height: 100vh;
+    }
+    
+    .role-selection-container {
+        padding: 2rem;
+        margin: 0;
+        max-width: 100%;
+    }
+    
+    .role-selection-container h2 {
+        font-size: 1.5rem;
+    }
+    
+    .role-buttons {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .role-btn {
+        padding: 1.5rem;
+    }
+    
+    .role-icon {
+        font-size: 2.5rem;
+    }
+    
+    /* Mobile responsive for portal headers */
+    .portal-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .back-to-roles-btn {
+        align-self: flex-start;
+        margin-bottom: 0.5rem;
+    }
+    
+    .portal-title {
+        width: 100%;
+    }
+}
+

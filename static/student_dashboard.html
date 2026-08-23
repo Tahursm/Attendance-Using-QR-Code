@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#6B5B8A">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Student">
+    <meta name="description" content="Student Dashboard - Track your attendance and academic progress">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="manifest" href="/manifest.json">
+    <title>Student Dashboard - Attendance System</title>
+    <link rel="stylesheet" href="/css/style.css?v=2.2">
+    <style>
+        /* Force dashboard background color */
+        .dashboard {
+            background: #DEFCF9 !important;
+        }
+        .navbar {
+            background: #DEFCF9 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-brand">🎓 Student Dashboard</div>
+            <div class="navbar-user" style="display: flex; align-items: center; gap: 1rem;">
+                <button id="themeToggle" onclick="toggleDarkMode()" style="background: var(--bg-secondary); border: 1px solid var(--border-primary); color: var(--text-primary); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-size: 1.2rem; transition: all 0.3s ease;" title="Toggle Dark Mode">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <span id="studentName">Loading...</span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Dashboard Container -->
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>Welcome, <span id="welcomeName">Student</span></h1>
+                <p>Track your attendance and academic progress</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="dashboard-grid">
+                <div class="stat-card success">
+                    <h3>Attendance Percentage</h3>
+                    <div class="stat-value" id="attendancePercentage">0%</div>
+                </div>
+                <div class="stat-card primary">
+                    <h3>Total Sessions</h3>
+                    <div class="stat-value" id="totalSessions">0</div>
+                </div>
+                <div class="stat-card warning">
+                    <h3>Backlogs</h3>
+                    <div class="stat-value" id="backlogs">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>CGPA</h3>
+                    <div class="stat-value" id="cgpa">0.0</div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="section-card">
+                <h2>📋 Profile Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Full Name</label>
+                        <div class="value" id="profileFullName">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Student ID</label>
+                        <div class="value" id="profileStudentId">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Email</label>
+                        <div class="value" id="profileEmail">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Branch</label>
+                        <div class="value" id="profileBranch">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Semester</label>
+                        <div class="value" id="profileSemester">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Division</label>
+                        <div class="value" id="profileDivision">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Year</label>
+                        <div class="value" id="profileYear">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Phone</label>
+                        <div class="value" id="profilePhone">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fee Details Section -->
+            <div class="section-card">
+                <h2>💰 Fee Details</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Total Fee</label>
+                        <div class="value" id="totalFee">₹0</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Paid Fee</label>
+                        <div class="value" id="paidFee">₹0</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Remaining Fee</label>
+                        <div class="value" id="remainingFee">₹0</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Fee Status</label>
+                        <div class="value" id="feeStatus">
+                            <span class="badge badge-warning">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Scanner Section -->
+            <div class="section-card">
+                <h2>📷 Mark Attendance</h2>
+                <div class="scanner-container">
+                    <p>Scan the QR code displayed by your teacher to mark attendance</p>
+                    <div id="scannerAlert"></div>
+                    
+                    <!-- Camera Scanner -->
+                    <div id="cameraSection" style="display: none; margin-bottom: 1.5rem;">
+                        <div id="qr-reader" style="width: 100%; max-width: 500px; margin: 0 auto;"></div>
+                        <button class="btn btn-danger" onclick="stopScanner()" style="margin-top: 1rem;">Stop Camera</button>
+                    </div>
+                    
+                    <!-- Scan Button -->
+                    <button id="scanBtn" class="btn btn-success scan-btn" onclick="startScanner()">
+                        📷 Scan QR Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subject-wise Attendance -->
+            <div class="section-card">
+                <h2>📊 Subject-wise Attendance</h2>
+                <div id="subjectAttendanceContainer">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <!-- Quick Stats & Alerts -->
+            <div class="section-card">
+                <h2>📋 Quick Overview & Alerts</h2>
+                <div id="quickOverviewContainer">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HTML5 QR Code Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    
+    <script src="/js/mobile-utils.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/student_dashboard.js"></script>
+</body>
+</html>
+
